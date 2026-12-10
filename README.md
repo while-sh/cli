@@ -33,6 +33,14 @@ wh login             # connecte ce poste
 wh logout            # oublie la connexion de ce poste
 ```
 
+## Mettre en ligne
+
+```sh
+WHILE_TOKEN=whl_… wh deploy --project boutique
+```
+
+`wh deploy` envoie les sources du dossier courant, sans `node_modules`, `.git`, `.venv` ni `dist`. Il suit ensuite la mise en ligne jusqu'au bout, en attendant chaque étape. `WHILE_TOKEN` est un jeton d'API de l'organisation, avec la portée `deploy`. La connexion du poste (`wh login`) ne sert que le mode dev. Sans `--project`, le projet est celui du champ `project` de `while.yaml`. Le code de sortie vaut 0 quand la version est en ligne.
+
 ## Les remarques
 
 À cette adresse, les pages ont un widget de remarques : un collègue y pointe ce qui ne va pas. Sa remarque arrive sur votre poste en quelques secondes, sur stderr et dans `.while/remarques/`, où votre IA la lit.
@@ -64,6 +72,24 @@ La variable `WHILE_CONFIG_DIR` choisit un autre dossier : chacun le sien sur un 
 ```sh
 WHILE_CONFIG_DIR=~/.config/while-client-a wh login
 ```
+
+## While Private Network : wh net
+
+`wh net …` lance `wh-net`, l'outil de While Private Network (le réseau privé de votre organisation), comme git lance ses
+sous-commandes externes. `wh-net` est un binaire à part, qui ne vient pas avec while-sh : https://while.sh/docs/net.
+
+```sh
+wh net login         # connecte ce poste à While Private Network (ce n'est pas wh login)
+wh net connect       # monte le tunnel
+wh net status        # l'état du tunnel
+wh net --help        # l'aide de wh-net
+```
+
+Tout ce qui suit `net` va à `wh-net` tel quel, options comprises : `wh net status --json` est `wh-net status --json`.
+Le code de sortie est celui de `wh-net` (128 + n s'il est arrêté par le signal n). Sans `wh-net` dans le PATH, `wh net`
+le dit sur stderr, avec l'adresse où l'obtenir, et sort avec le code 1. `WHILE_NET_BIN` désigne un `wh-net` hors du
+PATH (`WHILE_NET_BIN=/opt/wh-net/wh-net wh net status`). `wh-net` s'utilise aussi seul : `wh-net status` est
+`wh net status`.
 
 ## La doc
 
